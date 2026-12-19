@@ -1,0 +1,9 @@
+flowchart TD
+    U["Usuario en Consola"] --> P["Program.cs<br/>Recepcionista: Menú y Validaciones"]
+    P -->|"Valida con TryParse y try-catch"| P
+    P -->|"1. Crea objeto (Clase 1)"| PAC["Paciente.cs<br/>private: cedula, nombres, edad, atencionPrioritaria"]
+    PAC -->|"2. Empaqueta en Registro (struct)"| TUR["Turno.cs<br/>Paciente + Especialidad + Dia + Hora + Valor + char Tipo"]
+    TUR -->|"3. Envia a Gestor (Clase 2)"| CLI["Clinica.cs<br/>Almacenamiento y Reportes"]
+    CLI --> VEC["Vector: Turno[20]<br/>Guarda hasta 20 citas secuenciales"]
+    CLI --> MAT["Matriz: char[5, 4]<br/>5 Dias x 4 Horarios ('L' / 'O')"]
+    MAT -->|"Casting: (double)ocupados / 20 * 100"| REP["Reporte de Disponibilidad y % Ocupacion"]
